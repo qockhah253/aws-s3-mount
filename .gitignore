@@ -1,0 +1,7 @@
+# Khong bao gio commit credentials
+.aws/
+credentials
+*.csv
+*accessKeys*
+rclone.conf
+*.log
