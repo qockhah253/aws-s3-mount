@@ -92,6 +92,33 @@ Kết quả: `abc.txt` xuất hiện trên S3 ngay sau khi copy vào `local_fold
 - `scripts/unmount-s3.cmd`: ngắt kết nối.
 - Tạo shortcut tới `mount-s3.cmd` trong thư mục Startup (`Win + R` → `shell:startup`) để tự mount mỗi lần đăng nhập Windows.
 
+## Minh chứng
+
+> Số tài khoản AWS, tên bucket, Access key ID và tên đăng nhập đã được che (`[da che]`, `<ACCOUNT_ID>`, `<BUCKET>`).
+
+### 1. Tài khoản AWS (Free plan, 100 USD credit)
+![AWS account](images/01-aws-account-credit.png)
+
+### 2. IAM user `s3-mount-user` có quyền AmazonS3FullAccess
+![IAM user](images/02-iam-user.png)
+
+### 3. Công cụ đã cài và kết nối AWS
+![CLI setup](images/03-cli-setup.png)
+
+### 4–5. Before: `aws_folder` trên S3 và `local_folder` trên máy đều trống
+![Before S3](images/04-before-s3-empty.png)
+![Before local](images/05-before-local-empty.png)
+
+### 6–7. After: copy `abc.txt` vào `local_folder`, file xuất hiện trên S3
+![After local](images/06-after-local-abc.png)
+![After S3](images/07-after-s3-abc.png)
+
+### 8. Kiểm tra bằng CLI: nội dung file trên S3 trùng với file local, rclone chạy nền (~50 MB RAM)
+![CLI verify](images/08-cli-verify.png)
+
+### 9. Tự mount khi khởi động Windows (shortcut trong thư mục Startup)
+![Startup](images/09-startup.png)
+
 ## Hành vi của thư mục mount
 
 | Thao tác ở `local_folder` | Trên S3 |
